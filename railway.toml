@@ -1,0 +1,18 @@
+# Railway deployment configuration
+# Docs: https://docs.railway.app/reference/config-as-code
+
+[build]
+# Use the Dockerfile in the root of the project
+dockerfilePath = "Dockerfile"
+
+[deploy]
+# Port Nginx listens on inside the container
+port = 80
+
+# Health check to confirm the app is running
+healthcheckPath = "/"
+healthcheckTimeout = 300
+
+# Restart on failure (not on success)
+restartPolicyType = "on_failure"
+restartPolicyMaxRetries = 3
